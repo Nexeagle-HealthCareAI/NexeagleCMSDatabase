@@ -12,6 +12,11 @@
 USE CMSDatabase;
 GO
 
+-- sqlcmd starts with QUOTED_IDENTIFIER OFF; filtered indexes and computed columns need it ON.
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 IF COL_LENGTH('dbo.DoctorPresence', 'Clinic') IS NULL
     ALTER TABLE dbo.DoctorPresence ADD Clinic NVARCHAR(200) NULL, Address NVARCHAR(400) NULL, Pincode NVARCHAR(10) NULL, Phone NVARCHAR(30) NULL;
 GO

@@ -17,6 +17,11 @@
 USE CMSDatabase;
 GO
 
+-- sqlcmd starts with QUOTED_IDENTIFIER OFF; filtered indexes and computed columns need it ON.
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 IF OBJECT_ID('dbo.GoogleReviews', 'U') IS NULL
 BEGIN
     CREATE TABLE dbo.GoogleReviews (

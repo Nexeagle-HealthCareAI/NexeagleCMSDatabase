@@ -41,7 +41,7 @@ GO
 MERGE dbo.SiteRepos AS t
 USING (VALUES
     ('nexeagle',    'Nexeagle-HealthCareAI', 'NexEagleWebsite', 'https://nexeagle-dev.nexeagle.com',    'https://nexeagle.com',             '/solutions/1hms,/for/doctors,/1000-doctors'),
-    ('doctordekho', 'Nexeagle-HealthCareAI', 'DoctorDekhoWeb',  'https://doctordekho-dev.nexeagle.com', 'https://doctordekho.nexeagle.com', '/specialties,/llms.txt')
+    ('doctordekho', 'Nexeagle-HealthCareAI', 'DoctorDekhoWeb',  'https://doctordekho-dev.nexeagle.com', 'https://doctordekho.nexeagle.com', '/specialties/urology/purnea-bihar,/about,/llms.txt')
 ) AS s (Site, Owner, Repo, DevUrl, ProdUrl, CheckPaths)
 ON t.Site = s.Site
 WHEN NOT MATCHED THEN

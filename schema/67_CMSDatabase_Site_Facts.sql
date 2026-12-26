@@ -102,6 +102,7 @@ USING (VALUES
     ('doctordekho', 'page',      'Home page',               'https://doctordekho.nexeagle.com/',      'live'),
     ('doctordekho', 'page',      'About',                   'https://doctordekho.nexeagle.com/about', 'live'),
     ('doctordekho', 'page',      'llms.txt',                'https://doctordekho.nexeagle.com/llms.txt', 'live'),
+    ('doctordekho', 'page',      'Markdown home page',      'https://doctordekho.nexeagle.com/index.md', 'live'),
     ('doctordekho', 'directory', 'Google Business Profile', NULL,                                     'not-listed'),
     ('doctordekho', 'directory', 'Bing Places',             NULL,                                     'not-listed'),
     ('doctordekho', 'directory', 'Google Play',             NULL,                                     'not-listed'),

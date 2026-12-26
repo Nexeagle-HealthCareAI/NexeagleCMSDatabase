@@ -39,6 +39,7 @@ IF OBJECT_ID('CK_WaContacts_WhoIs', 'C') IS NOT NULL ALTER TABLE dbo.WaContacts 
 IF COL_LENGTH('dbo.WaContacts', 'WhoIs') IS NOT NULL ALTER TABLE dbo.WaContacts DROP COLUMN WhoIs, WhoIsBy, WhoIsAt, WhoIsSuggested;
 IF OBJECT_ID('CK_SocialContacts_WhoIs', 'C') IS NOT NULL ALTER TABLE dbo.SocialContacts DROP CONSTRAINT CK_SocialContacts_WhoIs;
 IF COL_LENGTH('dbo.SocialContacts', 'WhoIs') IS NOT NULL ALTER TABLE dbo.SocialContacts DROP COLUMN WhoIs, WhoIsBy, WhoIsAt, WhoIsSuggested;
+IF COL_LENGTH('dbo.CmsSalesLeads', 'RadCentreId') IS NOT NULL ALTER TABLE dbo.CmsSalesLeads DROP COLUMN RadCentreId;
 IF COL_LENGTH('dbo.CmsSalesLeads', 'Kind') IS NOT NULL
     ALTER TABLE dbo.CmsSalesLeads DROP COLUMN Kind, Products, FirstTouchChannel, FirstTouchDetail, FirstTouchAt, LastTouchChannel,
         LastTouchDetail, LastTouchAt, LastContactAt, HospitalId, DoctorId, DemoAt, StageAt, NextStep, NextStepAt, GoneQuietAt;

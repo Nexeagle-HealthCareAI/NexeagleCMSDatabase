@@ -4,7 +4,8 @@
 --   CmsSalesLeads     new stages Enquiry → Talking → Demo booked → Demo done → Onboarding → Live → Paying, and Lost
 --                     (old stages renamed once below); what kind of place it is and what it wants; where it first came
 --                     from and what made it act last (first and last touch); the hospital or doctor it became in the
---                     product database; the demo time and the next step; when it went quiet.
+--                     product database, or the diagnostic centre on 1Rad; the demo time and the next step; when it went
+--                     quiet.
 --   LeadStageEvents   every stage move: from, to, when, who or which rule, and why.
 --   LeadTouches       every contact with a lead across channels (messages in and out, forms, calls, drive joins), one row
 --                     each, so a lead's timeline and its first and last touch can be read in one place.
@@ -42,6 +43,9 @@ IF COL_LENGTH('dbo.CmsSalesLeads', 'Kind') IS NULL
         NextStep           NVARCHAR(300)    NULL,
         NextStepAt         DATETIME2(0)     NULL,
         GoneQuietAt        DATETIME2(0)     NULL;
+GO
+IF COL_LENGTH('dbo.CmsSalesLeads', 'RadCentreId') IS NULL
+    ALTER TABLE dbo.CmsSalesLeads ADD RadCentreId UNIQUEIDENTIFIER NULL;   -- 1Rad's diagnostic centre (HospitalId in 1RadAPI)
 GO
 
 -- ── Stage history and touches ────────────────────────────────────────────────
